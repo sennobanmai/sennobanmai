@@ -142,7 +142,11 @@ footer{text-align:center;padding:30px;color:#888;font-weight:700}
 
 <section class="page">
 <h2>🎮 Cùng chơi với lịch nào!</h2>
+<p class="center" id="calMonth" style="font-family:'Baloo 2';font-size:30px;color:var(--teal)"></p>
 <p class="center" id="calQuestion"></p>
+<p class="center"><strong>Đây là lịch tháng mấy?</strong></p>
+<div id="monthChoices" class="center"></div>
+<p id="monthResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink);min-height:38px"></p>
 <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0"></div>
 <div id="calChoices" class="center"></div>
 <p id="calResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink);min-height:38px"></p>
@@ -198,14 +202,21 @@ function pickClock(b){
   document.getElementById('clockResult').textContent =
     b.textContent===clockAns ? '⭐ Đúng rồi! Giỏi quá!' : 'Chưa đúng rồi, thử lại nhé! 💪';
 }
-var calAns='';
+var calAns='', monthAns='';
 function newCal(){
   var now=new Date(), y=now.getFullYear(), mo=now.getMonth();
   var first=new Date(y,mo,1), days=new Date(y,mo+1,0).getDate();
   var start=(first.getDay()+6)%7, names=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ Nhật'];
   var target=1+Math.floor(Math.random()*days);
   calAns=names[(start+target-1)%7];
-  document.getElementById('calQuestion').innerHTML='Lịch <strong>tháng '+(mo+1)+'</strong> này, ngày <strong>'+target+'</strong> là thứ mấy?';
+  monthAns='Tháng '+(mo+1);
+  document.getElementById('calMonth').textContent='📅 Tháng '+(mo+1)+' năm '+y;
+  document.getElementById('calQuestion').innerHTML='Ngày <strong>'+target+'</strong> là thứ mấy?';
+  var mopts=[monthAns];
+  while(mopts.length<3){var mo2='Tháng '+(1+Math.floor(Math.random()*12));if(mopts.indexOf(mo2)<0)mopts.push(mo2);}
+  document.getElementById('monthChoices').innerHTML=shuffle(mopts).map(function(o){
+    return '<button style="display:inline-block;margin:6px" onclick="pickMonth(this)">'+o+'</button>';}).join('');
+  document.getElementById('monthResult').textContent='';
   var g=names.map(function(n){return '<div style="text-align:center;font-weight:800;color:#fff;background:var(--orange);border-radius:10px;padding:8px 2px;font-size:15px">'+n+'</div>';}).join('');
   for(var i=0;i<start;i++)g+='<div></div>';
   for(var d=1;d<=days;d++){
@@ -218,6 +229,10 @@ function newCal(){
   document.getElementById('calChoices').innerHTML=shuffle(opts).map(function(o){
     return '<button style="display:inline-block;margin:6px" onclick="pickCal(this)">'+o+'</button>';}).join('');
   document.getElementById('calResult').textContent='';
+}
+function pickMonth(b){
+  document.getElementById('monthResult').textContent =
+    b.textContent===monthAns ? '⭐ Đúng rồi! Đây là '+monthAns+'!' : 'Chưa đúng rồi, nhìn lại tiêu đề lịch nhé! 💪';
 }
 function pickCal(b){
   document.getElementById('calResult').textContent =
