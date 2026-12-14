@@ -130,6 +130,25 @@ footer{text-align:center;padding:30px;color:#888;font-weight:700}
 <p>Chúng mình nên đặt quyển lịch ở nơi dễ nhìn thấy trong phòng để có thể nhìn thấy bất cứ lúc nào nhé!</p>
 </section>
 
+
+<section class="page">
+<h2>🎮 Cùng chơi với đồng hồ nào!</h2>
+<p class="center">Nhìn đồng hồ rồi chọn đáp án đúng nhé!</p>
+<svg id="clockSvg" viewBox="0 0 200 200" style="width:260px;display:block;margin:10px auto"></svg>
+<div id="clockChoices" class="center"></div>
+<p id="clockResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink);min-height:38px"></p>
+<button onclick="newClock()">Câu tiếp theo ⏰</button>
+</section>
+
+<section class="page">
+<h2>🎮 Cùng chơi với lịch nào!</h2>
+<p class="center" id="calQuestion"></p>
+<div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0"></div>
+<div id="calChoices" class="center"></div>
+<p id="calResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink);min-height:38px"></p>
+<button onclick="newCal()">Câu tiếp theo 📅</button>
+</section>
+
 <section class="page center">
 <h2 style="color:#1d6fb8">Bạn đã biết cảm giác về thời gian là như thế nào chưa?</h2>
 <img src="images/practice-v2.jpg" alt="Hai bạn nhỏ xem đồng hồ và xem lịch">
@@ -150,6 +169,61 @@ function check(){
     : 'Chưa đúng câu nào cũng không sao, mình cùng học lại nhé!';
   document.getElementById('result').textContent=msg;
 }
+
+var clockAns='';
+function drawClock(h,m){
+  var svg=document.getElementById('clockSvg'),t='';
+  t+='<circle cx="100" cy="100" r="94" fill="#fff8ec" stroke="#f2994a" stroke-width="8"/>';
+  for(var i=1;i<=12;i++){var a=i*Math.PI/6;
+    t+='<text x="'+(100+74*Math.sin(a))+'" y="'+(100-74*Math.cos(a)+8)+'" text-anchor="middle" font-size="22" font-weight="800" fill="#0e7c7b" font-family="Nunito">'+i+'</text>';}
+  var ha=((h%12)+m/60)*Math.PI/6, ma=m*Math.PI/30;
+  t+='<line x1="100" y1="100" x2="'+(100+48*Math.sin(ha))+'" y2="'+(100-48*Math.cos(ha))+'" stroke="#333" stroke-width="9" stroke-linecap="round"/>';
+  t+='<line x1="100" y1="100" x2="'+(100+70*Math.sin(ma))+'" y2="'+(100-70*Math.cos(ma))+'" stroke="#eb6f92" stroke-width="6" stroke-linecap="round"/>';
+  t+='<circle cx="100" cy="100" r="8" fill="#f2994a"/>';
+  svg.innerHTML=t;
+}
+function fmt(h,m){return h+' giờ'+(m?' '+m+' phút':' đúng');}
+function shuffle(a){return a.sort(function(){return Math.random()-.5;});}
+function newClock(){
+  var h=1+Math.floor(Math.random()*12), m=[0,15,30,45][Math.floor(Math.random()*4)];
+  drawClock(h,m); clockAns=fmt(h,m);
+  var opts=[clockAns];
+  while(opts.length<3){var o=fmt(1+Math.floor(Math.random()*12),[0,15,30,45][Math.floor(Math.random()*4)]);
+    if(opts.indexOf(o)<0)opts.push(o);}
+  document.getElementById('clockChoices').innerHTML=shuffle(opts).map(function(o){
+    return '<button style="display:inline-block;margin:6px" onclick="pickClock(this)">'+o+'</button>';}).join('');
+  document.getElementById('clockResult').textContent='';
+}
+function pickClock(b){
+  document.getElementById('clockResult').textContent =
+    b.textContent===clockAns ? '⭐ Đúng rồi! Giỏi quá!' : 'Chưa đúng rồi, thử lại nhé! 💪';
+}
+var calAns='';
+function newCal(){
+  var now=new Date(), y=now.getFullYear(), mo=now.getMonth();
+  var first=new Date(y,mo,1), days=new Date(y,mo+1,0).getDate();
+  var start=(first.getDay()+6)%7, names=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ Nhật'];
+  var target=1+Math.floor(Math.random()*days);
+  calAns=names[(start+target-1)%7];
+  document.getElementById('calQuestion').innerHTML='Lịch <strong>tháng '+(mo+1)+'</strong> này, ngày <strong>'+target+'</strong> là thứ mấy?';
+  var g=names.map(function(n){return '<div style="text-align:center;font-weight:800;color:#fff;background:var(--orange);border-radius:10px;padding:8px 2px;font-size:15px">'+n+'</div>';}).join('');
+  for(var i=0;i<start;i++)g+='<div></div>';
+  for(var d=1;d<=days;d++){
+    var hl=d===target;
+    g+='<div style="text-align:center;border-radius:10px;padding:10px 2px;font-weight:'+(hl?'800':'600')+';background:'+(hl?'#ffe08a':'#fff3e2')+'">'+d+'</div>';
+  }
+  document.getElementById('calGrid').innerHTML=g;
+  var opts=[calAns];
+  while(opts.length<3){var o=names[Math.floor(Math.random()*7)];if(opts.indexOf(o)<0)opts.push(o);}
+  document.getElementById('calChoices').innerHTML=shuffle(opts).map(function(o){
+    return '<button style="display:inline-block;margin:6px" onclick="pickCal(this)">'+o+'</button>';}).join('');
+  document.getElementById('calResult').textContent='';
+}
+function pickCal(b){
+  document.getElementById('calResult').textContent =
+    b.textContent===calAns ? '⭐ Đúng rồi! Giỏi quá!' : 'Chưa đúng rồi, thử lại nhé! 💪';
+}
+newClock(); newCal();
 </script>
 </body>
 </html>
