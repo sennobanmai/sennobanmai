@@ -89,10 +89,19 @@ button{max-width:100%;white-space:normal;word-break:break-word}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1.1;min-width:0}
 .logo img{flex:none}
 .nav a{white-space:nowrap;flex:none}
+
+.fill{width:64px;font-size:20px;font-family:'Nunito';font-weight:800;text-align:center;border:3px dashed var(--orange);border-radius:12px;padding:4px;color:var(--teal)}
+.badge{border-radius:18px;padding:16px;margin:14px 0;font-size:20px}
+#lessonSelect{max-width:46vw}
+@media (max-width:768px){#lessonSelect{font-size:14px!important;padding:8px 10px!important;max-width:44vw}}
 </style>
 </head>
 <body>
-<header><div class="nav"><span class="logo"><img src="images/logo.jpg" alt="Sen Nở Ban Mai" style="height:42px;width:42px;border-radius:50%;vertical-align:middle"> Sen Nở Ban Mai</span><a href="#bai1">Đọc Bài 1</a></div></header>
+<header><div class="nav"><span class="logo"><img src="images/logo.jpg" alt="Sen Nở Ban Mai" style="height:42px;width:42px;border-radius:50%;vertical-align:middle"> Sen Nở Ban Mai</span><select id="lessonSelect" onchange="if(this.value)location.hash=this.value" style="margin-left:auto;background:var(--orange);color:#fff;border:none;font-weight:800;font-size:16px;padding:9px 14px;border-radius:999px;font-family:'Nunito'">
+<option value="">📖 Chọn bài đọc</option>
+<option value="bai1">Bài 1 – Chúng mình sẽ có bao nhiêu thời gian?</option>
+<option value="bai2">Bài 2 – Mỗi ngày, chúng mình sử dụng bao nhiêu thời gian?</option>
+</select></div></header>
 <main>
 <section class="page center">
 <img class="cover" src="images/cover.jpg" alt="Bìa sách Những quy tắc giúp bạn sử dụng thời gian tốt hơn">
@@ -210,6 +219,44 @@ button{max-width:100%;white-space:normal;word-break:break-word}
 <p>— Hết Bài 1 —</p>
 </section>
 
+
+<section class="page" id="bai2">
+<p class="center" style="font-weight:800;color:var(--orange);font-size:22px;margin:0">Bài 2</p>
+<h2>Mỗi ngày, chúng mình sử dụng bao nhiêu thời gian để làm một việc gì đó?</h2>
+<img src="images/bai2-ngu-day.jpg" alt="Bạn nhỏ ngủ và thức dậy">
+<p>Hãy suy nghĩ thử xem và điền câu trả lời, bạn đã dành bao nhiêu thời gian cho một việc gì đó nhé!</p>
+<p>🌙 Thời gian ngủ của bạn là khoảng <input class="fill" inputmode="numeric" placeholder="..."> giờ <input class="fill" inputmode="numeric" placeholder="..."> phút?</p>
+<p>☀️ Khi bạn bắt đầu thức dậy cho đến khi đi học là khoảng <input class="fill" inputmode="numeric" placeholder="..."> giờ <input class="fill" inputmode="numeric" placeholder="..."> phút?</p>
+<img src="images/bai2-an-sang-truong.jpg" alt="Bạn nhỏ ăn sáng và đi học">
+<p>🍳 Thời gian bạn ăn bữa sáng là khoảng <input class="fill" inputmode="numeric" placeholder="..."> giờ <input class="fill" inputmode="numeric" placeholder="..."> phút?</p>
+<p>🏫 Thời gian bạn học ở trường cho đến lúc đi về nhà là khoảng <input class="fill" inputmode="numeric" placeholder="..."> giờ <input class="fill" inputmode="numeric" placeholder="..."> phút?</p>
+<img src="images/bai2-an-toi.jpg" alt="Gia đình ăn bữa tối">
+<p>🍚 Thời gian bạn ăn bữa tối là khoảng <input class="fill" inputmode="numeric" placeholder="..."> giờ <input class="fill" inputmode="numeric" placeholder="..."> phút?</p>
+<p>⭐ Sau khi ăn xong bữa tối cho đến khi đi ngủ là khoảng <input class="fill" inputmode="numeric" placeholder="..."> giờ <input class="fill" inputmode="numeric" placeholder="..."> phút?</p>
+<button onclick="checkBai2()">Xem kết quả ⭐</button>
+<p id="bai2Result" class="center" style="font-weight:800;font-size:22px;color:var(--pink)"></p>
+</section>
+
+<section class="page">
+<h2>Bạn trả lời được mấy câu?</h2>
+<div class="badge" style="background:#fff0d6">★ <strong>Trả lời được 5 – 6 câu:</strong> Thật tuyệt vời! Bạn thường chú ý đến thời gian trong cuộc sống của mình. Ngoài ra, bạn cũng suy nghĩ xem mình dành bao nhiêu thời gian để xem tivi và tắm nhé.</div>
+<div class="badge" style="background:#ffe3ec">♥ <strong>Trả lời được 3 – 4 câu:</strong> Bạn chưa chú ý nhiều lắm đến thời gian của mình. Bắt đầu từ hôm nay, hãy luôn kiểm tra đồng hồ của bạn vào thời điểm bắt đầu và kết thúc một việc gì đó nhé.</div>
+<div class="badge" style="background:#d9f2f1">● <strong>Trả lời được 0 – 2 câu:</strong> Bạn rất vô tư về thời gian trong một ngày của mình. Điều đó cũng có vẻ là bạn tận hưởng một ngày thật là vui. Sự thật, nếu như bạn chú ý đến lượng thời gian mình đã sử dụng, có thể thấy rằng bạn có nhiều niềm vui hơn.</div>
+</section>
+
+<section class="page">
+<h2>Cùng tìm hiểu xem chúng mình sử dụng thời gian cho những việc gì nhé!</h2>
+<h2>🎨 Hãy cùng tô màu đồng hồ nhé!</h2>
+<img src="images/bai2-to-mau-dong-ho.jpg" alt="Các bạn nhỏ tô màu đồng hồ">
+<p>Thật dễ dàng để biết là chúng mình đang dành bao nhiêu thời gian cho một việc gì đó, bằng cách tô màu vào hình đồng hồ.</p>
+<p>Ví dụ: thời gian chúng ta đang ngủ — tô màu xanh dương vào những giờ ngủ nhé!</p>
+<p>Bây giờ, hãy tô màu thời gian của bạn đã sử dụng. Bấm vào từng giờ trên đồng hồ để đổi màu. Nhớ để ý là thời gian buổi sáng hay buổi chiều cho dễ nhận biết nhé.</p>
+<div class="center" id="colorPalette"></div>
+<svg id="dayClock" viewBox="0 0 300 300" style="width:min(340px,85vw);display:block;margin:12px auto"></svg>
+<p class="center">🏫 Thời gian đi học ở trường &nbsp; 🎈 Thời gian làm việc mình yêu thích<br>🍚 Thời gian ăn cơm chiều &nbsp; 🌙 Thời gian bắt đầu đi ngủ đến khi thức dậy</p>
+<p class="center" style="font-weight:800;color:var(--teal)">— Hết Bài 2 —</p>
+</section>
+
 <section class="page"><img src="images/end-like-share-v2.jpg" alt="Like và Share, đừng quên đăng ký kênh"></section>
 <section class="page"><img src="images/end-thanks-v2.jpg" alt="Cảm ơn các bạn đã đọc bài học hôm nay — Sen Nở Ban Mai"></section>
 </main>
@@ -288,6 +335,39 @@ function pickCal(b){
     b.textContent===calAns ? '⭐ Đúng rồi! Giỏi quá!' : 'Chưa đúng rồi, thử lại nhé! 💪';
 }
 newClock(); newCal();
+
+function checkBai2(){
+  var inputs=document.querySelectorAll('#bai2 .fill'), answered=0;
+  for(var i=0;i<inputs.length;i+=2){
+    if(inputs[i].value.trim()!==''||inputs[i+1].value.trim()!=='')answered++;
+  }
+  var msg;
+  if(answered>=5)msg='⭐ Bạn trả lời được '+answered+' câu. Thật tuyệt vời!';
+  else if(answered>=3)msg='♥ Bạn trả lời được '+answered+' câu. Hãy luôn kiểm tra đồng hồ khi bắt đầu và kết thúc một việc nhé!';
+  else msg='● Bạn trả lời được '+answered+' câu. Hãy chú ý hơn đến thời gian trong một ngày của mình nhé!';
+  document.getElementById('bai2Result').textContent=msg;
+}
+var palette=['#7ec8e3','#f2994a','#eb6f92','#7bc47f','#b39ddb','#ffd166','#ffffff'];
+var curColor=palette[0];
+function buildPalette(){
+  document.getElementById('colorPalette').innerHTML=palette.map(function(c){
+    return '<button onclick="curColor=\''+c+'\'" style="background:'+c+';width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);margin:4px;padding:0"></button>';
+  }).join('');
+}
+function buildDayClock(){
+  var svg=document.getElementById('dayClock'),t='';
+  for(var h=0;h<24;h++){
+    var a1=h*Math.PI/12-Math.PI/2, a2=(h+1)*Math.PI/12-Math.PI/2;
+    var x1=150+130*Math.cos(a1),y1=150+130*Math.sin(a1),x2=150+130*Math.cos(a2),y2=150+130*Math.sin(a2);
+    t+='<path d="M150 150 L'+x1+' '+y1+' A130 130 0 0 1 '+x2+' '+y2+' Z" fill="#ffffff" stroke="#f2c894" stroke-width="2" style="cursor:pointer" onclick="this.setAttribute(\'fill\',curColor)"/>';
+    var am=(h+0.5)*Math.PI/12-Math.PI/2;
+    t+='<text x="'+(150+104*Math.cos(am))+'" y="'+(150+104*Math.sin(am)+6)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7c7b" font-family="Nunito" pointer-events="none">'+h+'</text>';
+  }
+  t+='<circle cx="150" cy="150" r="34" fill="#fff8ec" stroke="#f2994a" stroke-width="4"/>';
+  t+='<text x="150" y="158" text-anchor="middle" font-size="20" font-weight="800" fill="#eb6f92" font-family="Nunito">24 giờ</text>';
+  svg.innerHTML=t;
+}
+buildPalette(); buildDayClock();
 </script>
 </body>
 </html>
