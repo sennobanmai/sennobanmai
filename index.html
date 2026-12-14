@@ -432,18 +432,26 @@ function segClick(h){
 }
 function refreshLabels(){
   var labels=[];
-  for(var h=0;h<24;h++)labels.push(document.getElementById('segLabel'+h).getAttribute('data-label')||'');
   for(var h=0;h<24;h++){
-    var el=document.getElementById('segLabel'+h);
-    var prev=labels[(h+23)%24], next=labels[(h+1)%24];
-    // chi hien chu o giua cum gio lien tiep cung viec
-    if(labels[h]&&prev!==labels[h]){
-      var len=1; while(len<24&&labels[(h+len)%24]===labels[h])len++;
-      var mid=(h+Math.floor((len-1)/2))%24;
-      el.textContent=(h===mid||len===1)?labels[h]:'';
-      if(len>1&&h!==mid)el.textContent='';
-      if(len>1&&h===h)document.getElementById('segLabel'+mid).textContent=labels[h];
-    }else if(!labels[h]){el.textContent='';}
+    labels.push(document.getElementById('segLabel'+h).getAttribute('data-label')||'');
+    document.getElementById('segLabel'+h).textContent='';
+  }
+  var h=0;
+  while(h<24){
+    if(!labels[h]){h++;continue;}
+    var len=1;
+    while(h+len<24&&labels[h+len]===labels[h])len++;
+    // cum vong qua 0 gio: noi dau va cuoi neu cung viec
+    if(h===0&&labels[23]===labels[0]){
+      var tail=0; while(tail<24&&labels[23-tail]===labels[0])tail++;
+      var mid=(24-tail+Math.floor((tail+len-1)/2))%24;
+      document.getElementById('segLabel'+mid).textContent=labels[0];
+      h+=len; continue;
+    }
+    if(h+len===24&&labels[0]===labels[h]){h+=len;continue;}
+    var mid2=h+Math.floor((len-1)/2);
+    document.getElementById('segLabel'+mid2).textContent=labels[h];
+    h+=len;
   }
 }
 function finishClock(){
