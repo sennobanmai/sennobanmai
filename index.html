@@ -125,6 +125,10 @@ section[id]{scroll-margin-top:132px}
 /* Nhan xet Bai 2 xep doc, tieu de bai khong bi header che */
 #bai2 ~ section .badge{display:block}
 section[id]{scroll-margin-top:130px}
+
+/* Bang mau ngang, dong ho to can doi */
+#colorPalette{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+#colorPalette button{display:inline-block}
 </style>
 </head>
 <body>
@@ -283,7 +287,7 @@ section[id]{scroll-margin-top:130px}
 <p>Ví dụ: thời gian chúng ta đang ngủ — tô màu xanh dương vào những giờ ngủ nhé!</p>
 <p>Bây giờ, hãy tô màu thời gian của bạn đã sử dụng. Chọn màu rồi bấm vào từng giờ trên đồng hồ để tô. Nhớ để ý là thời gian buổi sáng hay buổi chiều cho dễ nhận biết nhé.</p>
 <div class="center" id="colorPalette"></div>
-<svg id="dayClock" viewBox="0 0 300 300" style="width:min(340px,85vw);display:block;margin:12px auto"></svg>
+<svg id="dayClock" viewBox="0 0 300 300" style="width:min(540px,94vw);display:block;margin:12px auto"></svg>
 <h3 style="text-align:center;color:var(--teal)">🎮 Kéo chữ việc làm lên đồng hồ</h3>
 <p class="center">Kéo thẻ chữ thả vào phần đã tô màu, hoặc bấm chọn thẻ rồi bấm vào giờ trên đồng hồ nhé!</p>
 <div class="center" id="activityChips"></div>
@@ -291,6 +295,7 @@ section[id]{scroll-margin-top:130px}
 <p class="center">Ghi việc bạn làm vào ô dưới đây, bấm nút rồi bấm vào giờ trên đồng hồ để chữ hiện lên phần tô màu.</p>
 <p class="center"><input id="customLabel" placeholder="Ví dụ: Đọc sách" style="font-size:19px;font-family:'Nunito';font-weight:700;border:3px dashed var(--orange);border-radius:14px;padding:10px 14px;max-width:80vw">
 <button onclick="armCustom()" style="display:inline-block;margin:8px">Ghi lên đồng hồ ✏️</button></p>
+<p class="center"><button onclick="armErase()" style="background:#eb6f92">🧽 Xóa chữ đã chọn</button></p>
 <p id="labelHint" class="center" style="font-weight:800;color:var(--pink);min-height:30px"></p>
 <p class="center" style="font-weight:800;color:var(--teal)">— Hết Bài 2 —</p>
 </section>
@@ -404,8 +409,16 @@ function armCustom(){
   pendingLabel=v;
   document.getElementById('labelHint').textContent='Đã ghi: '+v+' — giờ bấm vào giờ trên đồng hồ nhé!';
 }
+function armErase(){
+  pendingLabel='__erase__';
+  document.getElementById('labelHint').textContent='Bấm vào giờ có chữ muốn xóa nhé!';
+}
 function segClick(h){
-  if(pendingLabel){
+  if(pendingLabel==='__erase__'){
+    document.getElementById('segLabel'+h).textContent='';
+    document.getElementById('labelHint').textContent='🧽 Đã xóa chữ rồi!';
+    pendingLabel='';
+  }else if(pendingLabel){
     var t=document.getElementById('segLabel'+h);
     t.textContent=pendingLabel;
     document.getElementById('labelHint').textContent='⭐ Đã ghi "'+pendingLabel+'" lên đồng hồ rồi!';
