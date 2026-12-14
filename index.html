@@ -273,10 +273,17 @@ body{padding-top:calc(118px + env(safe-area-inset-top))}
 <img src="images/bai2-to-mau-dong-ho.jpg" alt="Các bạn nhỏ tô màu đồng hồ">
 <p>Thật dễ dàng để biết là chúng mình đang dành bao nhiêu thời gian cho một việc gì đó, bằng cách tô màu vào hình đồng hồ.</p>
 <p>Ví dụ: thời gian chúng ta đang ngủ — tô màu xanh dương vào những giờ ngủ nhé!</p>
-<p>Bây giờ, hãy tô màu thời gian của bạn đã sử dụng. Bấm vào từng giờ trên đồng hồ để đổi màu. Nhớ để ý là thời gian buổi sáng hay buổi chiều cho dễ nhận biết nhé.</p>
+<p>Bây giờ, hãy tô màu thời gian của bạn đã sử dụng. Chọn màu rồi bấm vào từng giờ trên đồng hồ để tô. Nhớ để ý là thời gian buổi sáng hay buổi chiều cho dễ nhận biết nhé.</p>
 <div class="center" id="colorPalette"></div>
 <svg id="dayClock" viewBox="0 0 300 300" style="width:min(340px,85vw);display:block;margin:12px auto"></svg>
-<p class="center">🏫 Thời gian đi học ở trường &nbsp; 🎈 Thời gian làm việc mình yêu thích<br>🍚 Thời gian ăn cơm chiều &nbsp; 🌙 Thời gian bắt đầu đi ngủ đến khi thức dậy</p>
+<h3 style="text-align:center;color:var(--teal)">🎮 Kéo chữ việc làm lên đồng hồ</h3>
+<p class="center">Kéo thẻ chữ thả vào phần đã tô màu, hoặc bấm chọn thẻ rồi bấm vào giờ trên đồng hồ nhé!</p>
+<div class="center" id="activityChips"></div>
+<h3 style="text-align:center;color:var(--teal)">✏️ Tự ghi việc của mình</h3>
+<p class="center">Ghi việc bạn làm vào ô dưới đây, bấm nút rồi bấm vào giờ trên đồng hồ để chữ hiện lên phần tô màu.</p>
+<p class="center"><input id="customLabel" placeholder="Ví dụ: Đọc sách" style="font-size:19px;font-family:'Nunito';font-weight:700;border:3px dashed var(--orange);border-radius:14px;padding:10px 14px;max-width:80vw">
+<button onclick="armCustom()" style="display:inline-block;margin:8px">Ghi lên đồng hồ ✏️</button></p>
+<p id="labelHint" class="center" style="font-weight:800;color:var(--pink);min-height:30px"></p>
 <p class="center" style="font-weight:800;color:var(--teal)">— Hết Bài 2 —</p>
 </section>
 
@@ -371,26 +378,54 @@ function checkBai2(){
   document.getElementById('bai2Result').textContent=msg;
 }
 var palette=['#7ec8e3','#f2994a','#eb6f92','#7bc47f','#b39ddb','#ffd166','#ffffff'];
-var curColor=palette[0];
+var curColor=palette[0], pendingLabel='';
+var activities=['🏫 Đi học ở trường','🎈 Việc mình yêu thích','🍚 Ăn cơm chiều','🌙 Đi ngủ đến khi thức dậy','🍳 Ăn bữa sáng','📺 Xem tivi','🛁 Tắm','📚 Học bài'];
 function buildPalette(){
   document.getElementById('colorPalette').innerHTML=palette.map(function(c){
-    return '<button onclick="curColor=\''+c+'\'" style="background:'+c+';width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);margin:4px;padding:0"></button>';
+    return '<button onclick="curColor=\''+c+'\';pendingLabel=\'\'" style="background:'+c+';width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);margin:4px;padding:0"></button>';
   }).join('');
+}
+function buildChips(){
+  document.getElementById('activityChips').innerHTML=activities.map(function(a){
+    return '<span draggable="true" ondragstart="event.dataTransfer.setData(\'text\',\''+a+'\')" onclick="pendingLabel=\''+a+'\';document.getElementById(\'labelHint\').textContent=\'Đã chọn: '+a+' — giờ bấm vào giờ trên đồng hồ nhé!\'" style="display:inline-block;background:#fff3e2;border:2px dashed var(--orange);border-radius:999px;padding:8px 14px;margin:5px;font-weight:800;cursor:grab">'+a+'</span>';
+  }).join('');
+}
+function armCustom(){
+  var v=document.getElementById('customLabel').value.trim();
+  if(!v){document.getElementById('labelHint').textContent='Bạn ghi việc của mình vào ô trước nhé!';return;}
+  pendingLabel=v;
+  document.getElementById('labelHint').textContent='Đã ghi: '+v+' — giờ bấm vào giờ trên đồng hồ nhé!';
+}
+function segClick(h){
+  if(pendingLabel){
+    var t=document.getElementById('segLabel'+h);
+    t.textContent=pendingLabel;
+    document.getElementById('labelHint').textContent='⭐ Đã ghi "'+pendingLabel+'" lên đồng hồ rồi!';
+    pendingLabel='';
+  }else{
+    document.getElementById('seg'+h).setAttribute('fill',curColor);
+  }
+}
+function segDrop(ev,h){
+  ev.preventDefault();
+  var txt=ev.dataTransfer.getData('text');
+  if(txt)document.getElementById('segLabel'+h).textContent=txt;
 }
 function buildDayClock(){
   var svg=document.getElementById('dayClock'),t='';
   for(var h=0;h<24;h++){
     var a1=h*Math.PI/12-Math.PI/2, a2=(h+1)*Math.PI/12-Math.PI/2;
     var x1=150+130*Math.cos(a1),y1=150+130*Math.sin(a1),x2=150+130*Math.cos(a2),y2=150+130*Math.sin(a2);
-    t+='<path d="M150 150 L'+x1+' '+y1+' A130 130 0 0 1 '+x2+' '+y2+' Z" fill="#ffffff" stroke="#f2c894" stroke-width="2" style="cursor:pointer" onclick="this.setAttribute(\'fill\',curColor)"/>';
+    t+='<path id="seg'+h+'" d="M150 150 L'+x1+' '+y1+' A130 130 0 0 1 '+x2+' '+y2+' Z" fill="#ffffff" stroke="#f2c894" stroke-width="2" style="cursor:pointer" onclick="segClick('+h+')" ondragover="event.preventDefault()" ondrop="segDrop(event,'+h+')"/>';
     var am=(h+0.5)*Math.PI/12-Math.PI/2;
     t+='<text x="'+(150+104*Math.cos(am))+'" y="'+(150+104*Math.sin(am)+6)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7c7b" font-family="Nunito" pointer-events="none">'+h+'</text>';
+    t+='<text id="segLabel'+h+'" x="'+(150+76*Math.cos(am))+'" y="'+(150+76*Math.sin(am)+4)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#333" font-family="Nunito" pointer-events="none"></text>';
   }
   t+='<circle cx="150" cy="150" r="34" fill="#fff8ec" stroke="#f2994a" stroke-width="4"/>';
   t+='<text x="150" y="158" text-anchor="middle" font-size="20" font-weight="800" fill="#eb6f92" font-family="Nunito">24 giờ</text>';
   svg.innerHTML=t;
 }
-buildPalette(); buildDayClock();
+buildPalette(); buildChips(); buildDayClock();
 </script>
 </body>
 </html>
