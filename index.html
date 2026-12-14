@@ -295,10 +295,7 @@ section[id]{scroll-margin-top:130px}
 <p class="center" style="font-size:20px;font-weight:700">Bấm nhầm thì bấm lại vào giờ đó là xóa được nhé!</p>
 <p class="center"><button onclick="finishClock()" style="font-size:24px;padding:16px 34px">🎉 Xong rồi!</button></p>
 <p id="kidResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink)"></p>
-<h3 style="text-align:center;color:var(--teal)">✏️ Việc khác của mình</h3>
-<p class="center" style="font-weight:700;font-size:19px">Ghi việc của mình vào ô, bấm “Chọn việc này”, rồi bấm vào các giờ trên đồng hồ ở trên nhé!</p>
-<p class="center"><input id="customLabel" placeholder="Ví dụ: Đọc sách" style="font-size:20px;font-family:'Nunito';font-weight:700;border:3px dashed var(--orange);border-radius:14px;padding:12px 16px;max-width:80vw">
-<button onclick="armCustom()" style="display:inline-block;margin:8px;font-size:20px">Chọn việc này ✏️</button></p>
+
 </div>
 <p class="center" style="font-weight:800;color:var(--teal)">— Hết Bài 2 —</p>
 </section>
@@ -401,7 +398,8 @@ var kidActivities=[
  {icon:'🍚',name:'Ăn chiều',color:'#f2994a'},
  {icon:'📚',name:'Học bài',color:'#b39ddb'},
  {icon:'📺',name:'Xem tivi',color:'#90caf9'},
- {icon:'🛁',name:'Tắm',color:'#80cbc4'}
+ {icon:'🛁',name:'Tắm',color:'#80cbc4'},
+ {icon:'📖',name:'Đọc sách',color:'#ffe08a'}
 ];
 var curAct=null;
 function buildCards(){
