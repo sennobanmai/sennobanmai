@@ -295,7 +295,7 @@ section[id]{scroll-margin-top:130px}
 <p class="center">Ghi việc bạn làm vào ô dưới đây, bấm nút rồi bấm vào giờ trên đồng hồ để chữ hiện lên phần tô màu.</p>
 <p class="center"><input id="customLabel" placeholder="Ví dụ: Đọc sách" style="font-size:19px;font-family:'Nunito';font-weight:700;border:3px dashed var(--orange);border-radius:14px;padding:10px 14px;max-width:80vw">
 <button onclick="armCustom()" style="display:inline-block;margin:8px">Ghi lên đồng hồ ✏️</button></p>
-<p class="center"><button onclick="armErase()" style="background:#eb6f92">🧽 Xóa chữ đã chọn</button></p>
+<p class="center"><button onclick="armErase()" style="background:#eb6f92">🧽 Xóa chữ đã chọn</button> <button onclick="armEraseColor()" style="background:#7ec8e3">🎨 Xóa màu khung giờ</button></p>
 <p id="labelHint" class="center" style="font-weight:800;color:var(--pink);min-height:30px"></p>
 <p class="center" style="font-weight:800;color:var(--teal)">— Hết Bài 2 —</p>
 </section>
@@ -413,8 +413,16 @@ function armErase(){
   pendingLabel='__erase__';
   document.getElementById('labelHint').textContent='Bấm vào giờ có chữ muốn xóa nhé!';
 }
+function armEraseColor(){
+  pendingLabel='__eraseColor__';
+  document.getElementById('labelHint').textContent='Bấm vào khung giờ muốn xóa màu nhé!';
+}
 function segClick(h){
-  if(pendingLabel==='__erase__'){
+  if(pendingLabel==='__eraseColor__'){
+    document.getElementById('seg'+h).setAttribute('fill','#ffffff');
+    document.getElementById('labelHint').textContent='🎨 Đã xóa màu khung giờ rồi!';
+    pendingLabel='';
+  }else if(pendingLabel==='__erase__'){
     document.getElementById('segLabel'+h).textContent='';
     document.getElementById('labelHint').textContent='🧽 Đã xóa chữ rồi!';
     pendingLabel='';
