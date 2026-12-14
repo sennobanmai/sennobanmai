@@ -292,6 +292,7 @@ section[id]{scroll-margin-top:130px}
 <p id="kidHint" class="center" style="font-weight:800;color:var(--pink);font-size:20px;min-height:32px">Chọn một việc ở trên trước nhé!</p>
 <svg id="dayClock" viewBox="-70 -70 440 440" style="width:min(560px,96vw);display:block;margin:6px auto"></svg>
 <p class="center" style="font-size:20px;font-weight:700">Bấm nhầm thì bấm lại vào giờ đó là xóa được nhé!</p>
+<div id="clockLegend" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0"></div>
 <p class="center"><button onclick="finishClock()" style="font-size:24px;padding:16px 34px">🎉 Xong rồi!</button></p>
 <p id="kidResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink)"></p>
 <h3 style="text-align:center;color:var(--teal)">✏️ Việc khác của mình</h3>
@@ -431,28 +432,29 @@ function segClick(h){
   refreshLabels();
 }
 function refreshLabels(){
-  var labels=[];
+  var labels=[],colors=[];
   for(var h=0;h<24;h++){
     labels.push(document.getElementById('segLabel'+h).getAttribute('data-label')||'');
+    colors.push(document.getElementById('seg'+h).getAttribute('fill'));
     document.getElementById('segLabel'+h).textContent='';
   }
-  var h=0;
+  var items=[],h=0;
   while(h<24){
     if(!labels[h]){h++;continue;}
     var len=1;
     while(h+len<24&&labels[h+len]===labels[h])len++;
-    // cum vong qua 0 gio: noi dau va cuoi neu cung viec
     if(h===0&&labels[23]===labels[0]){
       var tail=0; while(tail<24&&labels[23-tail]===labels[0])tail++;
-      var mid=(24-tail+Math.floor((tail+len-1)/2))%24;
-      document.getElementById('segLabel'+mid).textContent=labels[0];
+      items.push({label:labels[0],color:colors[0],from:24-tail,to:len});
       h+=len; continue;
     }
     if(h+len===24&&labels[0]===labels[h]){h+=len;continue;}
-    var mid2=h+Math.floor((len-1)/2);
-    document.getElementById('segLabel'+mid2).textContent=labels[h];
+    items.push({label:labels[h],color:colors[h],from:h,to:h+len});
     h+=len;
   }
+  document.getElementById('clockLegend').innerHTML=items.map(function(it){
+    return '<span style="background:'+it.color+';border-radius:999px;padding:8px 16px;font-weight:800;font-size:18px">'+it.label+' · '+it.from+' giờ – '+it.to+' giờ</span>';
+  }).join('');
 }
 function finishClock(){
   var filled=0;
