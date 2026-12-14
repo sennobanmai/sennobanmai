@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="images/logo.jpg">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover.0">
 <title>Sen Nở Ban Mai — Những quy tắc giúp bạn sử dụng thời gian tốt hơn</title>
 <meta name="description" content="Sách tranh miễn phí cho các bạn nhỏ tiểu học: Bài 1 — Chúng mình sẽ có bao nhiêu thời gian?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,6 +111,12 @@ header{background:#fff8ec;backdrop-filter:none;-webkit-backdrop-filter:none;tran
 header{position:fixed;top:0;left:0;right:0}
 body{padding-top:118px}
 @media (max-width:768px){body{padding-top:112px}}
+
+/* Chong giut header Safari iPhone */
+html{overscroll-behavior-y:none}
+header{padding-top:env(safe-area-inset-top)}
+body{padding-top:calc(118px + env(safe-area-inset-top))}
+@media (max-width:768px){body{padding-top:calc(112px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
