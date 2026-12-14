@@ -292,7 +292,6 @@ section[id]{scroll-margin-top:130px}
 <p id="kidHint" class="center" style="font-weight:800;color:var(--pink);font-size:20px;min-height:32px">Chọn một việc ở trên trước nhé!</p>
 <svg id="dayClock" viewBox="-70 -70 440 440" style="width:min(560px,96vw);display:block;margin:6px auto"></svg>
 <p class="center" style="font-size:20px;font-weight:700">Bấm nhầm thì bấm lại vào giờ đó là xóa được nhé!</p>
-<div id="clockLegend" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0"></div>
 <p class="center"><button onclick="finishClock()" style="font-size:24px;padding:16px 34px">🎉 Xong rồi!</button></p>
 <p id="kidResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink)"></p>
 <h3 style="text-align:center;color:var(--teal)">✏️ Việc khác của mình</h3>
@@ -432,29 +431,26 @@ function segClick(h){
   refreshLabels();
 }
 function refreshLabels(){
-  var labels=[],colors=[];
+  var labels=[];
   for(var h=0;h<24;h++){
     labels.push(document.getElementById('segLabel'+h).getAttribute('data-label')||'');
-    colors.push(document.getElementById('seg'+h).getAttribute('fill'));
     document.getElementById('segLabel'+h).textContent='';
   }
-  var items=[],h=0;
+  var h=0;
   while(h<24){
     if(!labels[h]){h++;continue;}
     var len=1;
     while(h+len<24&&labels[h+len]===labels[h])len++;
     if(h===0&&labels[23]===labels[0]){
       var tail=0; while(tail<24&&labels[23-tail]===labels[0])tail++;
-      items.push({label:labels[0],color:colors[0],from:24-tail,to:len});
+      var mid=(24-tail+Math.floor((tail+len-1)/2))%24;
+      document.getElementById('segLabel'+mid).textContent=labels[0];
       h+=len; continue;
     }
     if(h+len===24&&labels[0]===labels[h]){h+=len;continue;}
-    items.push({label:labels[h],color:colors[h],from:h,to:h+len});
+    document.getElementById('segLabel'+(h+Math.floor((len-1)/2))).textContent=labels[h];
     h+=len;
   }
-  document.getElementById('clockLegend').innerHTML=items.map(function(it){
-    return '<span style="background:'+it.color+';border-radius:999px;padding:8px 16px;font-weight:800;font-size:18px">'+it.label+' · '+it.from+' giờ – '+it.to+' giờ</span>';
-  }).join('');
 }
 function finishClock(){
   var filled=0;
@@ -472,8 +468,8 @@ function buildDayClock(){
     t+='<path id="seg'+h+'" d="M150 150 L'+x1+' '+y1+' A130 130 0 0 1 '+x2+' '+y2+' Z" fill="#ffffff" stroke="#f2c894" stroke-width="2" style="cursor:pointer" onclick="segClick('+h+')"/>';
     var am=(h+0.5)*Math.PI/12-Math.PI/2;
     t+='<text x="'+(150+112*Math.cos(am))+'" y="'+(150+112*Math.sin(am)+6)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7c7b" font-family="Nunito" pointer-events="none">'+h+'</text>';
-    var lx=150+152*Math.cos(am), ly=150+152*Math.sin(am), deg=(h+0.5)*15;
-    if(deg>90&&deg<270)deg+=180;
+    var lx=150+150*Math.cos(am), ly=150+150*Math.sin(am), deg=(h+0.5)*15-90;
+    if(deg>90)deg-=180;
     t+='<text id="segLabel'+h+'" x="'+lx+'" y="'+(ly+4)+'" transform="rotate('+deg+' '+lx+' '+ly+')" text-anchor="middle" font-size="14" font-weight="800" fill="#333" font-family="Nunito" pointer-events="none"></text>';
   }
   t+='<circle cx="150" cy="150" r="34" fill="#fff8ec" stroke="#f2994a" stroke-width="4"/>';
