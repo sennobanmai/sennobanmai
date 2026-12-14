@@ -290,7 +290,7 @@ section[id]{scroll-margin-top:130px}
 <div id="activityCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px"></div>
 <p class="center" style="font-size:24px;font-weight:800;color:var(--teal);margin:18px 0 6px">⭐ Bước 2: Bấm vào các giờ trên đồng hồ ⭐</p>
 <p id="kidHint" class="center" style="font-weight:800;color:var(--pink);font-size:20px;min-height:32px">Chọn một việc ở trên trước nhé!</p>
-<svg id="dayClock" viewBox="0 0 300 300" style="width:min(540px,94vw);display:block;margin:6px auto"></svg>
+<svg id="dayClock" viewBox="-70 -70 440 440" style="width:min(560px,96vw);display:block;margin:6px auto"></svg>
 <p class="center" style="font-size:20px;font-weight:700">Bấm nhầm thì bấm lại vào giờ đó là xóa được nhé!</p>
 <p class="center"><button onclick="finishClock()" style="font-size:24px;padding:16px 34px">🎉 Xong rồi!</button></p>
 <p id="kidResult" class="center" style="font-weight:800;font-size:24px;color:var(--pink)"></p>
@@ -422,16 +422,33 @@ function armCustom(){
 function segClick(h){
   var seg=document.getElementById('seg'+h), lab=document.getElementById('segLabel'+h);
   if(!curAct){document.getElementById('kidHint').textContent='Chọn một việc ở Bước 1 trước nhé! 👆';return;}
-  if(lab.textContent===curAct.icon+' '+curAct.name){
-    seg.setAttribute('fill','#ffffff'); lab.textContent='';
+  if(lab.getAttribute('data-label')===curAct.icon+' '+curAct.name){
+    seg.setAttribute('fill','#ffffff'); lab.setAttribute('data-label','');
   }else{
     seg.setAttribute('fill',curAct.color);
-    lab.textContent=curAct.icon+' '+curAct.name;
+    lab.setAttribute('data-label',curAct.icon+' '+curAct.name);
+  }
+  refreshLabels();
+}
+function refreshLabels(){
+  var labels=[];
+  for(var h=0;h<24;h++)labels.push(document.getElementById('segLabel'+h).getAttribute('data-label')||'');
+  for(var h=0;h<24;h++){
+    var el=document.getElementById('segLabel'+h);
+    var prev=labels[(h+23)%24], next=labels[(h+1)%24];
+    // chi hien chu o giua cum gio lien tiep cung viec
+    if(labels[h]&&prev!==labels[h]){
+      var len=1; while(len<24&&labels[(h+len)%24]===labels[h])len++;
+      var mid=(h+Math.floor((len-1)/2))%24;
+      el.textContent=(h===mid||len===1)?labels[h]:'';
+      if(len>1&&h!==mid)el.textContent='';
+      if(len>1&&h===h)document.getElementById('segLabel'+mid).textContent=labels[h];
+    }else if(!labels[h]){el.textContent='';}
   }
 }
 function finishClock(){
   var filled=0;
-  for(var h=0;h<24;h++)if(document.getElementById('segLabel'+h).textContent)filled++;
+  for(var h=0;h<24;h++)if(document.getElementById('segLabel'+h).getAttribute('data-label'))filled++;
   var msg=filled===24?'🎉🎉 Tuyệt vời! Đồng hồ một ngày của bạn đầy đủ rồi! 🎉🎉':
     filled>=12?'⭐ Giỏi lắm! Bạn đã tô được '+filled+' giờ. Còn giờ trống nào là thời gian chơi tự do đó!':
     '💪 Bạn đã tô được '+filled+' giờ. Tô thêm nữa nhé, giờ trống là thời gian chơi tự do!';
@@ -445,9 +462,9 @@ function buildDayClock(){
     t+='<path id="seg'+h+'" d="M150 150 L'+x1+' '+y1+' A130 130 0 0 1 '+x2+' '+y2+' Z" fill="#ffffff" stroke="#f2c894" stroke-width="2" style="cursor:pointer" onclick="segClick('+h+')"/>';
     var am=(h+0.5)*Math.PI/12-Math.PI/2;
     t+='<text x="'+(150+112*Math.cos(am))+'" y="'+(150+112*Math.sin(am)+6)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7c7b" font-family="Nunito" pointer-events="none">'+h+'</text>';
-    var lx=150+78*Math.cos(am), ly=150+78*Math.sin(am), deg=(h+0.5)*15;
+    var lx=150+152*Math.cos(am), ly=150+152*Math.sin(am), deg=(h+0.5)*15;
     if(deg>90&&deg<270)deg+=180;
-    t+='<text id="segLabel'+h+'" x="'+lx+'" y="'+(ly+4)+'" transform="rotate('+deg+' '+lx+' '+ly+')" text-anchor="middle" font-size="11" font-weight="800" fill="#333" font-family="Nunito" pointer-events="none"></text>';
+    t+='<text id="segLabel'+h+'" x="'+lx+'" y="'+(ly+4)+'" transform="rotate('+deg+' '+lx+' '+ly+')" text-anchor="middle" font-size="14" font-weight="800" fill="#333" font-family="Nunito" pointer-events="none"></text>';
   }
   t+='<circle cx="150" cy="150" r="34" fill="#fff8ec" stroke="#f2994a" stroke-width="4"/>';
   t+='<text x="150" y="158" text-anchor="middle" font-size="20" font-weight="800" fill="#eb6f92" font-family="Nunito">24 giờ</text>';
